@@ -1,0 +1,39 @@
+@host = http://localhost:5024
+
+### Obtener todas las canciones
+
+GET {{host}}/api/canciones
+Accept: application/json
+
+### Obtener canción especifica
+
+GET {{host}}/api/canciones/1
+Accept: application/json
+
+### Crear canción
+
+POST {{host}}/api/canciones
+Content-Type: application/json
+
+{
+  "titulo": "Field of Hopes and Dreams",
+  "artista": "Toby Fox",
+  "genero": "Video Game",
+  "calificacion": 10
+}
+
+### Actualizar Canción
+
+PUT {{host}}/api/canciones/2
+Content-Type: application/json
+
+{
+  "titulo": "Don't Forget",
+  "artista": "Toby Fox",
+  "genero": "Soundtrack",
+  "calificacion": 10
+}
+
+### Eliminar canción
+
+DELETE {{host}}/api/canciones/3
