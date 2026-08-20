@@ -6,6 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Registrar Controllers
 builder.Services.AddControllers();
+// Crear Razor Pages
+builder.Services.AddRazorPages();
 
 // OpenAPI
 builder.Services.AddOpenApi();
@@ -32,7 +34,11 @@ if (app.Environment.IsDevelopment())
 // está ejecutando nuestra aplicación únicamente por HTTP.
 // app.UseHttpsRedirection();
 
+app.UseStaticFiles();
+
 // Conectar los Controllers con sus rutas
 app.MapControllers();
+// Conectar razor pages (i guess)
+app.MapRazorPages();
 
 app.Run();

@@ -1,3 +1,4 @@
+using CancionesWeb.DTOs;
 using CancionesWeb.Models;
 using CancionesWeb.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -37,20 +38,37 @@ public class CancionesController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<List<Cancion>>> CrearCancion(Cancion cancion)
+    public async Task<ActionResult<Cancion>> CrearCancion(CancionCreateDto dto)
     {
+        var cancion = new Cancion
+        {
+            Titulo = dto.Titulo,
+            Artista = dto.Artista,
+            Genero = dto.Genero,
+            Calificacion = dto.Calificacion
+        };
+
         var nuevaCancion = await _service.Crear(cancion);
 
         return CreatedAtAction(
             nameof(GetCancion),
-            new { id = cancion.Id },
-            cancion
+            new { id = nuevaCancion.Id },
+            nuevaCancion
         );
     }
 
     [HttpPut("{id}")]
-    public async Task<ActionResult<List<Cancion>>> ActualizarCancion(int id, Cancion cancionActualizada)
+    public async Task<ActionResult<Cancion>> ActualizarCancion(int id, CancionUpdateDto dto)
     {
+        var cancionActualizada = new Cancion
+        {
+            Titulo = dto.Titulo,
+            Artista = dto.Artista,
+            Genero = dto.Genero,
+            Calificacion = dto.Calificacion
+        };
+        
+        
         var cancion = await _service.Actualizar(id, cancionActualizada);
 
         if (cancion == null)

@@ -16,9 +16,9 @@ POST {{host}}/api/canciones
 Content-Type: application/json
 
 {
-  "titulo": "Field of Hopes and Dreams",
+  "titulo": "Don't Forget",
   "artista": "Toby Fox",
-  "genero": "Video Game",
+  "genero": "Soundtrack",
   "calificacion": 10
 }
 
@@ -36,4 +36,4 @@ Content-Type: application/json
 
 ### Eliminar canción
 
-DELETE {{host}}/api/canciones/3
+DELETE {{host}}/api/canciones/2

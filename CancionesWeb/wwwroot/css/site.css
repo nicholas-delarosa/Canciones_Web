@@ -1,0 +1,185 @@
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f5;
+    color: #18181b;
+}
+
+.container {
+    width: min(100% - 40px, 1000px);
+    margin: 0 auto;
+}
+
+header {
+    padding: 25px 0;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    padding: 30px 0 60px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+.boton {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+    line-height: normal;
+}
+
+.boton:hover {
+    opacity: 0.85;
+}
+
+.boton-principal {
+    background: #18181b;
+    color: white;
+}
+
+.boton-principal:hover {
+    background: #3f3f46;
+}
+
+.boton-secundario {
+    background: #e4e4e7;
+    color: #18181b;
+}
+
+.boton-peligro {
+    background: #dc2626;
+    color: white;
+}
+
+.canciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.cancion {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e4e4e7;
+}
+
+.cancion h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.cancion p {
+    margin: 7px 0;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.formulario {
+    background: white;
+    max-width: 600px;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e4e4e7;
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.campo input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d4d4d8;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.campo input:focus {
+    outline: 2px solid #a1a1aa;
+    border-color: #71717a;
+}
+
+.error {
+    display: block;
+    margin-top: 5px;
+    color: #dc2626;
+    font-size: 14px;
+}
+
+.resumen-validacion {
+    color: #dc2626;
+    margin-bottom: 20px;
+}
+
+.confirmacion {
+    max-width: 600px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #e4e4e7;
+}
+
+.confirmacion h2 {
+    margin-top: 0;
+}
+
+.cancion-confirmacion {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f4f4f5;
+    border-radius: 8px;
+    border: 1px solid #e4e4e7;
+}
+
+.cancion-confirmacion h3 {
+    margin-top: 0;
+}
+
+.cancion-confirmacion p {
+    margin: 8px 0;
+}
+
+.input-validation-error {
+    border-color: #dc2626 !important;
+    background: #fef2f2;
+}
+
+footer {
+    border-top: 1px solid #ddd;
+    padding: 20px 0;
+    color: #71717a;
+    font-size: 14px;
+}

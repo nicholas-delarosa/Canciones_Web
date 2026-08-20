@@ -1,0 +1,65 @@
+@page "{id:int}"
+@model CancionesWeb.Pages.Canciones.EditarModel
+
+@{
+    ViewData["Title"] = "Editar canción";
+}
+
+<h2>Editar canción</h2>
+
+<form method="post" class="formulario">
+    
+    <input type="hidden" asp-for="Cancion.Id"/>
+    
+    <div asp-validation-summary="ModelOnly"
+         class="resumen-validacion">
+    </div>
+    
+    <div class="campo">
+        <label asp-for="Cancion.Titulo"></label>
+        <input asp-for="Cancion.Titulo"/>
+        <span asp-validation-for="Cancion.Titulo"
+              class="error">
+        </span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="Cancion.Artista"></label>
+        <input asp-for="Cancion.Artista"/>
+        <span asp-validation-for="Cancion.Artista"
+              class="error">
+        </span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="Cancion.Genero"></label>
+        <input asp-for="Cancion.Genero"/>
+        <span asp-validation-for="Cancion.Genero"
+              class="error">
+        </span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="Cancion.Calificacion"></label>
+        <input asp-for="Cancion.Calificacion" type="number" step="0.1"/>
+        <span asp-validation-for="Cancion.Calificacion"
+              class="error">
+        </span>
+    </div>
+    
+    <div class="acciones">
+        
+        <button type="submit"
+                class="boton boton-principal">
+            Guardar cambios
+        </button>
+        
+        <a asp-page="/Index"
+           class="boton boton-secundario">
+            Cancelar
+        </a>
+        
+    </div>
+    
+    
+</form>

@@ -1,0 +1,63 @@
+@page
+@model CancionesWeb.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Canciones";
+}
+
+<h1>Mis canciones</h1>
+
+<a class="boton boton-principal"
+    asp-page="/Canciones/Crear">
+    + Agregar canción
+</a>
+
+@if (Model.Canciones.Count == 0)
+{
+    <p>No hay canciones registradas.</p>
+}
+else
+{
+    <div class="canciones">
+        @foreach (var cancion in Model.Canciones)
+        {
+            <div class="cancion">
+                <h2>@cancion.Titulo</h2>
+                
+                <p>
+                    <strong>Artista</strong>
+                    @cancion.Artista
+                </p>
+                
+                <p>
+                    <strong>Genero:</strong>
+                    @cancion.Genero
+                </p>
+                
+                <p>
+                    <strong>Calificación</strong>
+                    @cancion.Calificacion/10
+                </p>
+                
+                <div class="acciones">
+                    
+                    <a class="boton boton-secundario"
+                       asp-page="/Canciones/Editar"
+                       asp-route-id="@cancion.Id">
+                        Editar
+                    </a>
+                
+                    <a class="boton boton-peligro"
+                       asp-page="/Canciones/Eliminar"
+                       asp-route-id="@cancion.Id">
+                        Eliminar
+                    </a>
+                
+                </div>
+                
+            </div>
+            
+        }
+        
+    </div>
+}

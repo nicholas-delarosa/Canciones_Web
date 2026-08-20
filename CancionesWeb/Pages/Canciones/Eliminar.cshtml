@@ -1,0 +1,56 @@
+@page
+@model CancionesWeb.Pages.Canciones.EliminarModel
+
+@{
+    ViewData["Title"] = "Eliminar canción";
+}
+
+<div class="confirmacion">
+    
+    <h2>Eliminar canción</h2>
+
+    <p>
+        ¿Seguro que quieres eliminar esta canción?
+    </p>
+
+    <div class="cancion-confirmacion">
+        
+        <h3>@Model.Cancion.Titulo</h3>
+        
+        <p>
+            <strong>Artista:</strong>
+            @Model.Cancion.Artista
+        </p>
+        
+        <p>
+            <strong>Genero:</strong>
+            @Model.Cancion.Genero
+        </p>
+        
+        <p>
+            <strong>Calificacion:</strong>
+            @Model.Cancion.Calificacion/10
+        </p>
+        
+    </div>
+    
+</div>
+
+
+<form method="post" class="formulario">
+    
+    <div class="acciones">
+        
+        <button type="submit"
+                class="boton boton-peligro">
+            Sí, eliminar
+        </button>
+        
+        <a asp-page="/Index"
+           class="boton boton-secundario">
+            Cancelar
+        </a>
+        
+    </div>
+    
+</form>
